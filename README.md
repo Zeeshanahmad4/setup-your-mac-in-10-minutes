@@ -1,6 +1,6 @@
 # Mac Setup Guide: Best macOS Settings and Ghostty Terminal Config
 
-Set up a new Mac in a few minutes. This repo has the **macOS settings worth changing first**, sorted by category, and a **ready-to-use Ghostty terminal config** with a glass background, the Rose Pine theme, and zsh autosuggestions. It can also **sort your Downloads folder automatically** with Forel rules made for software engineers. Run the scripts yourself, or let **Claude Code** do it with the three included skills.
+Set up a new Mac in a few minutes. This repo has the **macOS settings worth changing first**, sorted by category, and a **ready-to-use Ghostty terminal config** with a glass background, the Rose Pine theme, and zsh autosuggestions. It can also **sort your Downloads folder automatically** with Forel rules made for software engineers. Run the scripts yourself, or let **Claude Code** do it with the four included skills.
 
 Homebrew is optional. Every script has a preview mode and saves your old settings first.
 
@@ -12,6 +12,7 @@ Homebrew is optional. Every script has a preview mode and saves your old setting
 - [Best Mac settings by category](#best-mac-settings-by-category)
 - [Ghostty terminal setup](#ghostty-terminal-setup)
 - [Organize Downloads automatically](#organize-downloads-automatically)
+- [Best Mac apps for developers](#best-mac-apps-for-developers)
 - [Use it with Claude Code](#use-it-with-claude-code)
 - [Undo everything](#undo-everything)
 - [FAQ](#faq)
@@ -146,15 +147,50 @@ brew install --cask forel   # or download it from the Forel website
 
 Open Forel, review the rules, and turn on watching. The free plan covers 2 folders and 300 files a month.
 
+## Best Mac apps for developers
+
+| App | What it's for | Install |
+|---|---|---|
+| [Ghostty](https://ghostty.org) | Fast, native terminal | `brew install --cask ghostty` |
+| [Visual Studio Code](https://code.visualstudio.com) | Code editor | `brew install --cask visual-studio-code` |
+| [Cursor](https://cursor.com) | AI code editor | From its website |
+| [Forel](https://forel-app.github.io) | Sorts files automatically | `brew install --cask forel` |
+| [Clop](https://lowtechguys.com/clop/) | Shrinks images and videos | `brew install --cask clop` |
+| [Eye Break](https://apps.apple.com/app/id6478033048) | Reminds you to rest your eyes | Mac App Store (free) |
+
+Install the four Homebrew apps at once. Apps you already have are skipped.
+
+```bash
+./skills/mac-apps-setup/scripts/install-apps.sh --dry-run all
+./skills/mac-apps-setup/scripts/install-apps.sh all
+```
+
+**Tips**
+
+- **Clop** watches Downloads and Desktop by default. If it misses your screenshots, add the `Screenshots` folder in its settings.
+- **Clop** also converts some formats, such as HEIC to JPEG. Turn that off if you need the original files.
+- **Eye Break** follows the 20-20-20 rule: every 20 minutes, look at something 20 feet (6 metres) away for 20 seconds.
+
+### Hide a menu bar icon
+
+Some apps have no setting for this. This script hides the icon while the app keeps running:
+
+```bash
+./skills/mac-apps-setup/scripts/menu-bar-icon.sh hide "Forel"
+```
+
+Use `show` to bring it back. It works for Forel, but not for Eye Break, which turns its icon back on.
+
 ## Use it with Claude Code
 
-The repo includes three [Claude Code](https://claude.com/claude-code) skills:
+The repo includes four [Claude Code](https://claude.com/claude-code) skills:
 
 | Skill | What it does |
 |---|---|
 | [mac-settings-setup](skills/mac-settings-setup/SKILL.md) | Applies the Mac settings you choose, with undo |
 | [ghostty-terminal-setup](skills/ghostty-terminal-setup/SKILL.md) | Installs and adjusts the terminal setup |
 | [forel-file-rules](skills/forel-file-rules/SKILL.md) | Adds rules that sort Downloads and Desktop |
+| [mac-apps-setup](skills/mac-apps-setup/SKILL.md) | Installs the apps, starts them at login, and hides menu bar icons |
 
 Copy them into your skills folder:
 
@@ -204,6 +240,14 @@ Use a file automation app such as Forel (free and open source) or Hazel (paid). 
 ### How do I show the path and file extensions in Finder?
 
 Run `./skills/mac-settings-setup/scripts/mac-settings.sh finder`, then log out and back in.
+
+### What apps should a developer install on a new Mac?
+
+Start with a terminal (Ghostty), an editor (VS Code or Cursor), a file sorter (Forel) and an image optimizer (Clop).
+
+### How do I hide a menu bar icon on a Mac?
+
+Check the app's own settings, then System Settings → Menu Bar. If the app is in neither, try the `menu-bar-icon.sh` script above.
 
 ### Does this work with Ghostty 1.4?
 
