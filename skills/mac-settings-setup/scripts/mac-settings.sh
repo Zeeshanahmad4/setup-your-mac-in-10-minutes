@@ -1,6 +1,6 @@
 #!/bin/bash
 # Applies macOS settings by category and writes an undo script.
-# Usage: mac-settings.sh [--dry-run] all | trackpad screenshots menubar desktop hotcorners dock appearance
+# Usage: mac-settings.sh [--dry-run] all | trackpad screenshots menubar desktop hotcorners dock appearance windows finder scrolling
 set -euo pipefail
 
 DRY=0
@@ -47,9 +47,9 @@ trackpad() {
 }
 
 screenshots() {
-  echo "Screenshots: save to Pictures/Screenshots"
-  [ "$DRY" = 1 ] || mkdir -p "$HOME/Pictures/Screenshots"
-  set_pref any com.apple.screencapture location string "$HOME/Pictures/Screenshots"
+  echo "Screenshots: save to Desktop/Screenshots"
+  [ "$DRY" = 1 ] || mkdir -p "$HOME/Desktop/Screenshots"
+  set_pref any com.apple.screencapture location string "$HOME/Desktop/Screenshots"
 }
 
 menubar() {
@@ -88,16 +88,41 @@ appearance() {
   set_pref any NSGlobalDomain AppleInterfaceStyleSwitchesAutomatically bool true
 }
 
+windows() {
+  echo "Windows: minimize into the app icon, faster animation, no recent apps, Mission Control grouped by app"
+  set_pref any com.apple.dock minimize-to-application bool true
+  set_pref any com.apple.dock mineffect string scale
+  set_pref any com.apple.dock show-recents bool false
+  set_pref any com.apple.dock expose-group-apps bool true
+}
+
+finder() {
+  echo "Finder: path and status bars, list view, search this folder, folders first, open Downloads, show extensions"
+  set_pref any com.apple.finder ShowPathbar bool true
+  set_pref any com.apple.finder ShowStatusBar bool true
+  set_pref any com.apple.finder FXPreferredViewStyle string Nlsv
+  set_pref any com.apple.finder FXDefaultSearchScope string SCcf
+  set_pref any com.apple.finder _FXSortFoldersFirst bool true
+  set_pref any com.apple.finder NewWindowTarget string PfLo
+  set_pref any com.apple.finder NewWindowTargetPath string "file://$HOME/Downloads/"
+  set_pref any NSGlobalDomain AppleShowAllExtensions bool true
+}
+
+scrolling() {
+  echo "Scrolling: click the scroll bar to jump to that spot"
+  set_pref any NSGlobalDomain AppleScrollerPagingBehavior bool true
+}
+
 usage() { sed -n '2,3p' "${BASH_SOURCE[0]}"; }
 
 main() {
-  local all="trackpad screenshots menubar desktop hotcorners dock appearance" chosen="" a
+  local all="trackpad screenshots menubar desktop hotcorners dock appearance windows finder scrolling" chosen="" a
   [ "$(uname)" = Darwin ] || { echo "macOS only."; exit 1; }
   for a in "$@"; do
     case "$a" in
       --dry-run) DRY=1 ;;
       all) chosen="$all" ;;
-      trackpad|screenshots|menubar|desktop|hotcorners|dock|appearance) chosen="$chosen $a" ;;
+      trackpad|screenshots|menubar|desktop|hotcorners|dock|appearance|windows|finder|scrolling) chosen="$chosen $a" ;;
       *) usage; exit 2 ;;
     esac
   done

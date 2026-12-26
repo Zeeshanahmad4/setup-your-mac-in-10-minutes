@@ -1,6 +1,6 @@
 ---
 name: mac-settings-setup
-description: Set up a new Mac or improve macOS settings by category, covering trackpad, screenshots, menu bar, desktop widgets, hot corners, Dock, and light or dark mode, with a preview and an undo script. Use when the user has a new Mac, wants better macOS defaults, or asks to change one of these settings.
+description: Set up a new Mac or improve macOS settings by category, covering trackpad, screenshots, menu bar, desktop widgets, hot corners, Dock, windows, Finder, scrolling, and light or dark mode, with a preview and an undo script. Use when the user has a new Mac, wants better macOS defaults, or asks to change one of these settings.
 ---
 
 # Mac settings setup
@@ -9,7 +9,7 @@ Paths below are relative to this skill's folder.
 
 ## Steps
 
-1. Ask which categories the user wants, or suggest `all`: `trackpad`, `screenshots`, `menubar`, `desktop`, `hotcorners`, `dock`, `appearance`.
+1. Ask which categories the user wants, or suggest `all`: `trackpad`, `screenshots`, `menubar`, `desktop`, `hotcorners`, `dock`, `appearance`, `windows`, `finder`, `scrolling`.
 2. Preview: `bash scripts/mac-settings.sh --dry-run all`
 3. Apply: `bash scripts/mac-settings.sh trackpad screenshots` (or `all`). It writes an undo script to `~/Documents` and prints its path. Give the user that path.
 4. Tell the user to save their work, then log out and back in.

@@ -1,16 +1,17 @@
 # Mac Setup Guide: Best macOS Settings and Ghostty Terminal Config
 
-Set up a new Mac in a few minutes. This repo has the **macOS settings worth changing first**, sorted by category, and a **ready-to-use Ghostty terminal config** with a glass background, the Rose Pine theme, and zsh autosuggestions. Run the scripts yourself, or let **Claude Code** do it with the two included skills.
+Set up a new Mac in a few minutes. This repo has the **macOS settings worth changing first**, sorted by category, and a **ready-to-use Ghostty terminal config** with a glass background, the Rose Pine theme, and zsh autosuggestions. It can also **sort your Downloads folder automatically** with Forel rules made for software engineers. Run the scripts yourself, or let **Claude Code** do it with the three included skills.
 
-No Homebrew needed. Every script has a preview mode and saves your old settings first.
+Homebrew is optional. Every script has a preview mode and saves your old settings first.
 
-**Tested on:** MacBook Pro 16-inch (M3 Pro), macOS 27.3.1, Ghostty 1.3.1
+**Tested on:** MacBook Pro 16-inch (M3 Pro), macOS 27.3.1, Ghostty 1.3.1, Forel 1.3.0
 
 ## Contents
 
 - [Quick start](#quick-start)
 - [Best Mac settings by category](#best-mac-settings-by-category)
 - [Ghostty terminal setup](#ghostty-terminal-setup)
+- [Organize Downloads automatically](#organize-downloads-automatically)
 - [Use it with Claude Code](#use-it-with-claude-code)
 - [Undo everything](#undo-everything)
 - [FAQ](#faq)
@@ -47,12 +48,15 @@ Apply one category by name, for example `mac-settings.sh trackpad screenshots`.
 | Category | What changes | Why |
 |---|---|---|
 | `trackpad` | Tap to click, faster pointer, three-finger drag | Less pressing, and easier window moving and text selection |
-| `screenshots` | Saved to `Pictures/Screenshots` | Keeps the desktop clean |
+| `screenshots` | Saved to a `Screenshots` folder on the desktop | Keeps the desktop tidy |
 | `menubar` | Battery percentage | Shows exactly how much charge is left |
 | `desktop` | Widgets appear only when you click the desktop | Fewer distractions |
 | `hotcorners` | Hold `Cmd`: top left shows all windows, bottom left shows the desktop | The held key prevents accidents |
 | `dock` | App Exposé gesture, and an Applications folder in the Dock | Find windows and apps faster |
 | `appearance` | Automatic light and dark mode | Light by day, dark at night |
+| `windows` | Minimize into the app icon, faster animation, no recent apps in the Dock, Mission Control grouped by app | Less clutter, and windows are easier to find |
+| `finder` | Path bar, status bar, list view, folders first, search the current folder, open Downloads, show file extensions | Better for working with code and projects |
+| `scrolling` | Click the scroll bar to jump to that spot | Faster in long pages |
 
 > Three-finger drag moves Mission Control, App Exposé and full-screen app swipes to **four fingers**.
 
@@ -116,14 +120,41 @@ Type a command below, then press `Cmd + Shift + ,` to reload.
 | `Cmd + F` | Search the window |
 | `Cmd + Shift + ,` | Reload the config |
 
+## Organize Downloads automatically
+
+[Forel](https://forel-app.github.io) is an open-source Hazel alternative that sorts files on your Mac. These rules are made for software engineers:
+
+| Files | Go to |
+|---|---|
+| PDFs with "invoice" or "receipt" in the name | `Documents/Invoices/<year>` |
+| `.dmg`, `.pkg`, `.iso`, `.xip` | `Downloads/Installers` |
+| `.zip`, `.tar`, `.gz`, `.7z` and more | `Downloads/Archives` |
+| `.js`, `.ts`, `.py`, `.go`, `.sh` and more | `Downloads/Code` |
+| `.json`, `.csv`, `.sql`, `.yaml`, `.log` and more | `Downloads/Data` |
+| PDF, Office files, `.md`, `.txt` | `Downloads/Documents` |
+| Images, video and audio | `Downloads/Media` |
+| Screenshots left on the desktop | `Desktop/Screenshots` |
+
+Downloads are filed after one day. Nothing is deleted, and `.env` files, `.pem` keys, folders and unfinished downloads are left alone. A ninth rule, which files old desktop items, is included but turned off.
+
+```bash
+brew install --cask forel   # or download it from the Forel website
+# Open Forel once, quit it, then:
+./skills/forel-file-rules/scripts/add-rules.sh --dry-run
+./skills/forel-file-rules/scripts/add-rules.sh
+```
+
+Open Forel, review the rules, and turn on watching. The free plan covers 2 folders and 300 files a month.
+
 ## Use it with Claude Code
 
-The repo includes two [Claude Code](https://claude.com/claude-code) skills:
+The repo includes three [Claude Code](https://claude.com/claude-code) skills:
 
 | Skill | What it does |
 |---|---|
 | [mac-settings-setup](skills/mac-settings-setup/SKILL.md) | Applies the Mac settings you choose, with undo |
 | [ghostty-terminal-setup](skills/ghostty-terminal-setup/SKILL.md) | Installs and adjusts the terminal setup |
+| [forel-file-rules](skills/forel-file-rules/SKILL.md) | Adds rules that sort Downloads and Desktop |
 
 Copy them into your skills folder:
 
@@ -137,6 +168,7 @@ Start a new Claude Code session and ask, for example, "set up my new Mac" or "ma
 ## Undo everything
 
 - **Mac settings:** each run saves an undo script. Run `bash ~/Documents/mac-settings-undo-<date>.sh`, then log out and back in. If the Applications folder was added to your Dock, drag it out.
+- **Forel:** turn off or delete the rules in the app. A copy of its old database is in `~/Documents/forel-backup-<date>.db`.
 - **Terminal:** your old files are in `~/Documents/terminal-backup-<date>`. Copy them back, or delete `~/.config/ghostty/config` and remove the `terminal.zsh` line from `~/.zshrc`.
 
 ## FAQ
@@ -164,6 +196,14 @@ Size 14 works well with JetBrains Mono. Use 15 or 16 if you want larger text.
 ### Can I change the macOS system font?
 
 No, macOS has no setting for it. You can change the text size and display scaling instead.
+
+### How do I organize my Downloads folder automatically on a Mac?
+
+Use a file automation app such as Forel (free and open source) or Hazel (paid). This repo includes ready-made Forel rules that sort downloads by type after one day.
+
+### How do I show the path and file extensions in Finder?
+
+Run `./skills/mac-settings-setup/scripts/mac-settings.sh finder`, then log out and back in.
 
 ### Does this work with Ghostty 1.4?
 
