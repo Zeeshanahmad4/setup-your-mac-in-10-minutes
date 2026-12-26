@@ -1,6 +1,6 @@
 ---
 name: mac-settings-setup
-description: Set up a new Mac or improve macOS settings by category, covering trackpad, screenshots, menu bar, desktop widgets, hot corners, Dock, windows, Finder, scrolling, and light or dark mode, with a preview and an undo script. Use when the user has a new Mac, wants better macOS defaults, or asks to change one of these settings.
+description: Set up a new Mac or improve macOS settings by category, covering trackpad, screenshots, menu bar, desktop widgets, hot corners, Dock, windows, Finder, scrolling, and light or dark mode, and clean unused apps out of the Dock, with a preview and an undo script. Use when the user has a new Mac, wants better macOS defaults, or asks to change one of these settings.
 ---
 
 # Mac settings setup
@@ -14,6 +14,16 @@ Paths below are relative to this skill's folder.
 3. Apply: `bash scripts/mac-settings.sh trackpad screenshots` (or `all`). It writes an undo script to `~/Documents` and prints its path. Give the user that path.
 4. Tell the user to save their work, then log out and back in.
 5. Give them something to try for each change, and ask what feels wrong.
+
+## Clean the Dock
+
+On a new Mac, offer to remove Apple's rarely used apps from the Dock:
+
+1. Run `bash scripts/dock-cleanup.sh --dry-run` and show the user the list.
+2. Ask which of those they use, then run `bash scripts/dock-cleanup.sh --keep "Mail,Photos"` with their answers, or without `--keep`.
+3. Give them the undo command it prints.
+
+It keeps Apps, Safari, Calendar, Notes, App Store, System Settings and every app the user added. It only changes the Dock. Never uninstall apps as part of this.
 
 ## Tell the user
 

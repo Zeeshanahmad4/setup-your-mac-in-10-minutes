@@ -1,16 +1,18 @@
 #!/bin/bash
-# Sets up a Mac in one go: apps, terminal, Downloads sorting, macOS settings and Claude Code skills.
-# Usage: ./setup.sh [--dry-run] [--yes]
+# Sets up a Mac in one go: apps, terminal, Downloads sorting, macOS settings, a clean Dock and Claude Code skills.
+# Usage: ./setup.sh [--dry-run] [--yes] [--keep "Mail,Photos"]   (--keep: Dock apps to leave in place)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DRY=""; YES=0
-for a in "$@"; do
-  case "$a" in
+DRY=""; YES=0; KEEP=""
+while [ $# -gt 0 ]; do
+  case "$1" in
     --dry-run) DRY=--dry-run ;;
     --yes) YES=1 ;;
+    --keep) KEEP="${2:?--keep needs app names}"; shift ;;
     *) sed -n '2,3p' "${BASH_SOURCE[0]}"; exit 2 ;;
   esac
+  shift
 done
 [ "$(uname)" = Darwin ] || { echo "macOS only."; exit 1; }
 
@@ -60,7 +62,8 @@ This will:
   3. Set up the Ghostty terminal and zsh (your old files are backed up)
   4. Add Forel rules that sort Downloads (paused until you turn them on)
   5. Change macOS settings in 10 categories (an undo script is saved)
-  6. Add the Claude Code skills
+  6. Remove rarely used Apple apps from the Dock (they stay installed, and a backup is saved)
+  7. Add the Claude Code skills
 T
 if [ -z "$DRY" ] && [ "$YES" = 0 ]; then
   printf 'Continue? [y/N] '; read -r answer
@@ -72,6 +75,7 @@ step "Apps" "$HERE/skills/mac-apps-setup/scripts/install-apps.sh" $DRY all
 step "Ghostty terminal" "$HERE/skills/ghostty-terminal-setup/scripts/install.sh" $DRY
 step "Downloads sorting with Forel" forel
 step "macOS settings" "$HERE/skills/mac-settings-setup/scripts/mac-settings.sh" $DRY all
+step "Dock cleanup" "$HERE/skills/mac-settings-setup/scripts/dock-cleanup.sh" $DRY --keep "$KEEP"
 step "Claude Code skills" skills
 
 echo

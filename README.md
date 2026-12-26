@@ -13,6 +13,7 @@ You know how it goes. In week one, you turn on tap to click. In month two, you f
 | Hunting through System Settings | 10 categories of settings, changed for you |
 | Watching "best Mac apps" videos | Developer apps installed in one go |
 | Copying terminal configs from blogs | A finished Ghostty setup with a glass look |
+| Dragging 15 apps you never open out of the Dock | A clean Dock, with a backup |
 | Cleaning Downloads every month | Rules that sort new files by themselves |
 | Forgetting what you changed | Backups and an undo script |
 
@@ -21,6 +22,7 @@ You know how it goes. In week one, you turn on tap to click. In month two, you f
 - [Start here: install Claude Code in your terminal](#start-here-install-claude-code-in-your-terminal)
 - [Set up your Mac with one command](#set-up-your-mac-with-one-command)
 - [Best Mac settings by category](#best-mac-settings-by-category)
+- [Clean up the Mac Dock](#clean-up-the-mac-dock)
 - [Ghostty terminal setup](#ghostty-terminal-setup)
 - [Organize Downloads automatically](#organize-downloads-automatically)
 - [Best Mac apps for developers](#best-mac-apps-for-developers)
@@ -69,7 +71,7 @@ Then run it:
 ./setup.sh
 ```
 
-It installs the apps, sets up the terminal, adds the Downloads rules, changes the macOS settings and adds the Claude Code skills. It asks once before it starts, and Homebrew asks for your Mac password.
+It installs the apps, sets up the terminal, adds the Downloads rules, changes the macOS settings, cleans the Dock and adds the Claude Code skills. It asks once before it starts, and Homebrew asks for your Mac password.
 
 **When it finishes:** log out and back in, then open Forel, check the rules and turn on watching.
 
@@ -117,6 +119,21 @@ Or apply only the categories you name, such as `trackpad screenshots`.
 | Less transparent Liquid Glass | System Settings → Appearance → Liquid Glass → Tinted |
 | Clipboard history | System Settings → Spotlight → Results from Clipboard |
 | Stop downloads opening by themselves | Safari → Settings → General → uncheck Open "safe" files |
+
+## Clean up the Mac Dock
+
+A new Mac comes with a Dock full of apps you may never open. This removes them **from the Dock only**. Nothing is uninstalled.
+
+```bash
+./skills/mac-settings-setup/scripts/dock-cleanup.sh --dry-run
+./skills/mac-settings-setup/scripts/dock-cleanup.sh
+```
+
+| Removed from the Dock | Kept |
+|---|---|
+| Messages, Mail, Maps, Photos, FaceTime, Phone, Contacts, Reminders, Freeform, TV, Music, News, Podcasts, Stocks, Home, Books, Journal, Games, iPhone Mirroring, Keynote, Numbers, Pages | Apps, Safari, Calendar, Notes, App Store, System Settings, and every app you added |
+
+Use some of them? Keep them by name: `dock-cleanup.sh --keep "Mail,Photos"`. It works with the full setup too: `./setup.sh --keep "Mail,Photos"`.
 
 ## Ghostty terminal setup
 
@@ -240,7 +257,7 @@ The repo includes four [Claude Code](https://claude.com/claude-code) skills:
 
 | Skill | What it does |
 |---|---|
-| [mac-settings-setup](skills/mac-settings-setup/SKILL.md) | Applies the Mac settings you choose, with undo |
+| [mac-settings-setup](skills/mac-settings-setup/SKILL.md) | Applies the Mac settings you choose and cleans the Dock, with undo |
 | [ghostty-terminal-setup](skills/ghostty-terminal-setup/SKILL.md) | Installs and adjusts the terminal setup |
 | [forel-file-rules](skills/forel-file-rules/SKILL.md) | Adds rules that sort Downloads and Desktop |
 | [mac-apps-setup](skills/mac-apps-setup/SKILL.md) | Installs the apps, starts them at login, and hides menu bar icons |
@@ -257,6 +274,7 @@ Start a new Claude Code session and ask, for example, "set up my new Mac" or "ma
 ## Undo everything
 
 - **Mac settings:** each run saves an undo script. Run `bash ~/Documents/mac-settings-undo-<date>.sh`, then log out and back in. If the Applications folder was added to your Dock, drag it out.
+- **Dock cleanup:** run the undo command it printed: `dock-cleanup.sh --undo ~/Documents/dock-backup-<date>.plist`.
 - **Forel:** turn off or delete the rules in the app. A copy of its old database is in `~/Documents/forel-backup-<date>.db`.
 - **Terminal:** your old files are in `~/Documents/terminal-backup-<date>`. Copy them back, or delete `~/.config/ghostty/config` and remove the `terminal.zsh` line from `~/.zshrc`.
 
@@ -269,6 +287,10 @@ By hand, it is easy to keep adjusting things for months. With `setup.sh`, the ma
 ### Can I set up a new Mac automatically?
 
 Yes. Run `./setup.sh` to install the apps and apply the settings with one command. A few things, such as Night Shift and logging out, still need you.
+
+### How do I remove apps from the Mac Dock without deleting them?
+
+Drag the app out of the Dock until you see "Remove", or run `dock-cleanup.sh` to clear the default ones at once. The apps stay in your Applications folder.
 
 ### Is it safe to run?
 
