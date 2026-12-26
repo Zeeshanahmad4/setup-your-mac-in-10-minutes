@@ -6,6 +6,8 @@ Homebrew is optional. Every script has a preview mode and saves your old setting
 
 **Tested on:** MacBook Pro 16-inch (M3 Pro), macOS 27.3.1, Ghostty 1.3.1, Forel 1.3.0
 
+![Ghostty terminal on a Mac with the Rose Pine theme, JetBrains Mono font and a git branch prompt](images/ghostty-rose-pine-glass-mac.png)
+
 ## Contents
 
 - [Quick start](#quick-start)
@@ -60,6 +62,8 @@ Apply one category by name, for example `mac-settings.sh trackpad screenshots`.
 | `scrolling` | Click the scroll bar to jump to that spot | Faster in long pages |
 
 > Three-finger drag moves Mission Control, App Exposé and full-screen app swipes to **four fingers**.
+
+![Finder on a Mac in list view with the path bar and status bar turned on](images/finder-list-view-path-bar-mac.png)
 
 ### Settings to change by hand
 
@@ -124,6 +128,8 @@ Type a command below, then press `Cmd + Shift + ,` to reload.
 ## Organize Downloads automatically
 
 [Forel](https://forel-app.github.io) is an open-source Hazel alternative that sorts files on your Mac. These rules are made for software engineers:
+
+![Forel app on a Mac showing rules that sort the Downloads folder](images/forel-downloads-rules-mac.png)
 
 | Files | Go to |
 |---|---|
