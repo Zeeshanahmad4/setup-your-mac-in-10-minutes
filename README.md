@@ -1,16 +1,25 @@
-# Mac Setup Guide: Best macOS Settings and Ghostty Terminal Config
+# Set Up Your Mac in 10 Minutes: Best Settings, Apps and Terminal, Automatically
 
-Set up a new Mac in a few minutes. This repo has the **macOS settings worth changing first**, sorted by category, and a **ready-to-use Ghostty terminal config** with a glass background, the Rose Pine theme, and zsh autosuggestions. It can also **sort your Downloads folder automatically** with Forel rules made for software engineers. Run the scripts yourself, or let **Claude Code** do it with the four included skills.
+**You could spend a year getting your Mac just right. Or you could spend 10 minutes.**
 
-Homebrew is optional. Every script has a preview mode and saves your old settings first.
+You know how it goes. In week one, you turn on tap to click. In month two, you finally fix the screenshots piling up on your desktop. In month six, you find out Finder can show the full path. A year later, your Downloads folder is a disaster, your terminal is still plain, and you are *still* finding settings you wish you had changed on day one.
 
-**Tested on:** MacBook Pro 16-inch (M3 Pro), macOS 27.3.1, Ghostty 1.3.1, Forel 1.3.0
+**This repo is that whole year, in one command.** It installs the apps, changes the settings, styles the terminal and sorts your Downloads, while you make a coffee.
 
 ![Ghostty terminal on a Mac with the Rose Pine theme, JetBrains Mono font and a git branch prompt](images/ghostty-rose-pine-glass-mac.png)
 
+| Doing it by hand | With this repo |
+|---|---|
+| Hunting through System Settings | 10 categories of settings, changed for you |
+| Watching "best Mac apps" videos | Developer apps installed in one go |
+| Copying terminal configs from blogs | A finished Ghostty setup with a glass look |
+| Cleaning Downloads every month | Rules that sort new files by themselves |
+| Forgetting what you changed | Backups and an undo script |
+
 ## Contents
 
-- [Quick start](#quick-start)
+- [Start here: install Claude Code in your terminal](#start-here-install-claude-code-in-your-terminal)
+- [Set up your Mac with one command](#set-up-your-mac-with-one-command)
 - [Best Mac settings by category](#best-mac-settings-by-category)
 - [Ghostty terminal setup](#ghostty-terminal-setup)
 - [Organize Downloads automatically](#organize-downloads-automatically)
@@ -19,34 +28,67 @@ Homebrew is optional. Every script has a preview mode and saves your old setting
 - [Undo everything](#undo-everything)
 - [FAQ](#faq)
 
-## Quick start
+## Start here: install Claude Code in your terminal
 
-You need Apple's command line tools (`xcode-select --install`) and, for the terminal part, [Ghostty](https://ghostty.org/download).
+[Claude Code](https://claude.com/claude-code) is an AI assistant that lives in your terminal. It can run this setup for you, explain each change, and fix anything you don't like afterwards.
+
+**1. Open Terminal:** press `Cmd + Space`, type `Terminal` and press Enter.
+
+**2. Install Claude Code** with the [official installer](https://code.claude.com/docs/en/setup):
 
 ```bash
-git clone https://github.com/Zeeshanahmad4/mac-setup-ghostty-claude-code.git
-cd mac-setup-ghostty-claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-**Mac settings:** preview first, then apply.
+**3. Download this repo.** If your Mac offers to install the command line developer tools, accept, wait for it to finish, and run this again.
+
+```bash
+git clone https://github.com/Zeeshanahmad4/setup-your-mac-in-10-minutes.git
+cd setup-your-mac-in-10-minutes
+```
+
+**4. Let Claude set up your Mac:**
+
+```bash
+claude "Read the README and the skills folder, then set up my Mac. Show me the plan first."
+```
+
+Claude Code needs a paid Claude plan or a Console account. **Don't have one? Skip it.** The next section does the same setup without it.
+
+## Set up your Mac with one command
+
+See everything it would do, without changing anything:
+
+```bash
+./setup.sh --dry-run
+```
+
+Then run it:
+
+```bash
+./setup.sh
+```
+
+It installs the apps, sets up the terminal, adds the Downloads rules, changes the macOS settings and adds the Claude Code skills. It asks once before it starts, and Homebrew asks for your Mac password.
+
+**When it finishes:** log out and back in, then open Forel, check the rules and turn on watching.
+
+> **How long does it take?** Plan for about 10 minutes on a fast connection. Downloading Apple's developer tools on a brand-new Mac can add more.
+
+**Tested on:** MacBook Pro 16-inch (M3 Pro), macOS 27.3.1, Ghostty 1.3.1, Forel 1.3.0
+
+Want only one part? Every section below has its own script, with a preview mode.
+
+## Best Mac settings by category
+
+Preview, then apply everything:
 
 ```bash
 ./skills/mac-settings-setup/scripts/mac-settings.sh --dry-run all
 ./skills/mac-settings-setup/scripts/mac-settings.sh all
 ```
 
-**Ghostty terminal:** preview first, then install.
-
-```bash
-./skills/ghostty-terminal-setup/scripts/install.sh --dry-run
-./skills/ghostty-terminal-setup/scripts/install.sh
-```
-
-Then log out and back in for the Mac settings, and restart Ghostty with `Cmd + Q`.
-
-## Best Mac settings by category
-
-Apply one category by name, for example `mac-settings.sh trackpad screenshots`.
+Or apply only the categories you name, such as `trackpad screenshots`.
 
 | Category | What changes | Why |
 |---|---|---|
@@ -77,6 +119,11 @@ Apply one category by name, for example `mac-settings.sh trackpad screenshots`.
 | Stop downloads opening by themselves | Safari → Settings → General → uncheck Open "safe" files |
 
 ## Ghostty terminal setup
+
+```bash
+./skills/ghostty-terminal-setup/scripts/install.sh --dry-run
+./skills/ghostty-terminal-setup/scripts/install.sh
+```
 
 | Setting | Value | Why |
 |---|---|---|
@@ -198,7 +245,7 @@ The repo includes four [Claude Code](https://claude.com/claude-code) skills:
 | [forel-file-rules](skills/forel-file-rules/SKILL.md) | Adds rules that sort Downloads and Desktop |
 | [mac-apps-setup](skills/mac-apps-setup/SKILL.md) | Installs the apps, starts them at login, and hides menu bar icons |
 
-Copy them into your skills folder:
+`setup.sh` adds them for you. To add them yourself:
 
 ```bash
 mkdir -p ~/.claude/skills
@@ -214,6 +261,18 @@ Start a new Claude Code session and ask, for example, "set up my new Mac" or "ma
 - **Terminal:** your old files are in `~/Documents/terminal-backup-<date>`. Copy them back, or delete `~/.config/ghostty/config` and remove the `terminal.zsh` line from `~/.zshrc`.
 
 ## FAQ
+
+### How long does it take to set up a new Mac?
+
+By hand, it is easy to keep adjusting things for months. With `setup.sh`, the main setup takes about 10 minutes, depending on your internet speed.
+
+### Can I set up a new Mac automatically?
+
+Yes. Run `./setup.sh` to install the apps and apply the settings with one command. A few things, such as Night Shift and logging out, still need you.
+
+### Is it safe to run?
+
+Preview it first with `./setup.sh --dry-run`. It backs up your terminal files and saves an undo script for the macOS settings. The scripts are short, so you can read them before you run them.
 
 ### What should I change first on a new Mac?
 
