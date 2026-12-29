@@ -203,10 +203,11 @@ Type a command below, then press `Cmd + Shift + ,` to reload.
 | `.js`, `.ts`, `.py`, `.go`, `.sh` and more | `Downloads/Code` |
 | `.json`, `.csv`, `.sql`, `.yaml`, `.log` and more | `Downloads/Data` |
 | PDF, Office files, `.md`, `.txt` | `Downloads/Documents` |
+| `.fig`, `.psd`, `.sketch`, `.ai`, `.xd` | `Downloads/Design` |
 | Images, video and audio | `Downloads/Media` |
 | Screenshots left on the desktop | `Desktop/Screenshots` |
 
-Downloads are filed after one day. Nothing is deleted, and `.env` files, `.pem` keys, folders and unfinished downloads are left alone. A ninth rule, which files old desktop items, is included but turned off.
+Downloads are filed as soon as they finish. Nothing is deleted, and `.env` files, `.pem` keys, folders and unfinished downloads are left alone.
 
 ```bash
 brew install --cask forel   # or download it from the Forel website
@@ -322,7 +323,7 @@ No, macOS has no setting for it. You can change the text size and display scalin
 
 ### How do I organize my Downloads folder automatically on a Mac?
 
-Use a file automation app such as Forel (free and open source) or Hazel (paid). This repo includes ready-made Forel rules that sort downloads by type after one day.
+Use a file automation app such as Forel (free and open source) or Hazel (paid). This repo includes ready-made Forel rules that sort downloads by type as soon as they finish.
 
 ### How do I show the path and file extensions in Finder?
 

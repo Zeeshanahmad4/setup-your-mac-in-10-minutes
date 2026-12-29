@@ -24,23 +24,23 @@ rule() { # folder-id enabled name destination "kind~operator~value"...
   echo "INSERT INTO actions (id,rule_id,kind,params,position) VALUES ('$(uuidgen)','$id','move_to_folder',json_object('destination',$(q "$HOME$dest"),'on_conflict','rename'),0);"
 }
 
-# Downloads stay where they are for one day, then get filed
-AGE='date_added~older_than~1 days'
+# No "older than" conditions here: Forel 1.3.0 checks a file when it arrives and does not come back
+# to it as it ages, so a rule that waits a day never runs on new downloads.
 sql() {
   NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   local dl dt
   dl="$(uuidgen)"; dt="$(uuidgen)"
   echo "BEGIN;"
   echo "INSERT INTO watched_folders (id,path,enabled,priority,created_at) VALUES ('$dl',$(q "$HOME/Downloads"),1,0,'$NOW'),('$dt',$(q "$HOME/Desktop"),1,1,'$NOW');"
-  rule "$dl" 1 "Invoices and receipts" "/Documents/Invoices/{year}" 'extension~is~pdf' 'name~matches_regex~(?i)(invoice|receipt)' "$AGE"
-  rule "$dl" 1 "Installers" "/Downloads/Installers" 'extension~matches_regex~^(dmg|pkg|iso|xip)$' "$AGE"
-  rule "$dl" 1 "Archives" "/Downloads/Archives" 'extension~matches_regex~^(zip|tar|gz|tgz|bz2|xz|7z|rar)$' "$AGE"
-  rule "$dl" 1 "Code" "/Downloads/Code" 'extension~matches_regex~^(js|jsx|ts|tsx|py|ipynb|rb|go|rs|java|kt|swift|c|h|cpp|cs|php|sh|zsh|html|css|scss|vue|patch|diff)$' "$AGE"
-  rule "$dl" 1 "Data and logs" "/Downloads/Data" 'extension~matches_regex~^(json|jsonl|csv|tsv|sql|sqlite|db|parquet|yaml|yml|toml|xml|log|har)$' "$AGE"
-  rule "$dl" 1 "Documents" "/Downloads/Documents" 'extension~matches_regex~^(pdf|doc|docx|xls|xlsx|ppt|pptx|pages|numbers|txt|md|rtf|epub)$' "$AGE"
-  rule "$dl" 1 "Images and media" "/Downloads/Media" 'extension~matches_regex~^(png|jpg|jpeg|gif|svg|webp|heic|avif|psd|fig|mp4|mov|webm|mkv|mp3|wav|m4a)$' "$AGE"
+  rule "$dl" 1 "Invoices and receipts" "/Documents/Invoices/{year}" 'extension~is~pdf' 'name~matches_regex~(?i)(invoice|receipt)'
+  rule "$dl" 1 "Installers" "/Downloads/Installers" 'extension~matches_regex~^(dmg|pkg|iso|xip)$'
+  rule "$dl" 1 "Archives" "/Downloads/Archives" 'extension~matches_regex~^(zip|tar|gz|tgz|bz2|xz|7z|rar)$'
+  rule "$dl" 1 "Code" "/Downloads/Code" 'extension~matches_regex~^(js|jsx|ts|tsx|py|ipynb|rb|go|rs|java|kt|swift|c|h|cpp|cs|php|sh|zsh|html|css|scss|vue|patch|diff)$'
+  rule "$dl" 1 "Data and logs" "/Downloads/Data" 'extension~matches_regex~^(json|jsonl|csv|tsv|sql|sqlite|db|parquet|yaml|yml|toml|xml|log|har)$'
+  rule "$dl" 1 "Documents" "/Downloads/Documents" 'extension~matches_regex~^(pdf|doc|docx|xls|xlsx|ppt|pptx|pages|numbers|txt|md|rtf|epub)$'
+  rule "$dl" 1 "Design files" "/Downloads/Design" 'extension~matches_regex~^(fig|psd|sketch|ai|xd)$'
+  rule "$dl" 1 "Images and media" "/Downloads/Media" 'extension~matches_regex~^(png|jpg|jpeg|gif|svg|webp|heic|avif|mp4|mov|webm|mkv|mp3|wav|m4a|opus)$'
   rule "$dt" 1 "Stray screenshots" "/Desktop/Screenshots" 'kind~is~image' 'screenshot~is_true~'
-  rule "$dt" 0 "Old desktop files" "/Documents/From Desktop/{year}-{month}" 'kind~is_not~folder' 'date_added~older_than~30 days'
   echo "COMMIT;"
 }
 
@@ -58,5 +58,5 @@ BACKUP="$HOME/Documents/forel-backup-$(date +%Y%m%d-%H%M%S).db"
 mkdir -p "$HOME/Documents"
 sqlite3 "$DB" "VACUUM INTO $(q "$BACKUP")"
 sql | sqlite3 -bail "$DB"
-echo "Added 9 rules (one is off). Backup: $BACKUP"
+echo "Added 9 rules. Backup: $BACKUP"
 echo "Open Forel, review the rules, then turn on watching."
