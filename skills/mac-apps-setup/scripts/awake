@@ -1,0 +1,17 @@
+#!/bin/bash
+# Keeps the Mac awake with Apple's caffeinate. The screen can still turn off.
+# awake            on for 4 hours, or off if already on
+# awake 90m | 2h   on for that long
+# awake off        turn off
+# awake status     show if it is on
+P="$HOME/.cache/awake.pid"; mkdir -p "$HOME/.cache"
+running() { local p; p="$(cat "$P" 2>/dev/null)"; [ -n "$p" ] && [ "$(ps -o comm= -p "$p" 2>/dev/null | xargs basename 2>/dev/null)" = caffeinate ]; }
+off() { if running; then kill "$(cat "$P")"; fi; rm -f "$P"; }
+on() { off; nohup /usr/bin/caffeinate -i -t "$1" >/dev/null 2>&1 </dev/null & echo $! > "$P"; echo "Keep Awake is ON until $(date -v+"$1"S '+%-I:%M %p')"; }
+case "${1:-toggle}" in
+  toggle) if running; then off; echo "Keep Awake is OFF"; else on 14400; fi ;;
+  off) off; echo "Keep Awake is OFF" ;;
+  status) if running; then echo "Keep Awake is ON"; else echo "Keep Awake is OFF"; fi ;;
+  *) if [[ "$1" =~ ^([1-9][0-9]{0,3})([mh])$ ]]; then n=${BASH_REMATCH[1]}; [ "${BASH_REMATCH[2]}" = h ] && n=$((n*3600)) || n=$((n*60)); on "$n"
+     else echo "Use: awake, awake 90m, awake 2h, awake off, awake status"; exit 2; fi ;;
+esac

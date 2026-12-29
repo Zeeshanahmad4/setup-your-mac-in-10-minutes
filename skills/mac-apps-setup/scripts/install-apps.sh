@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installs Mac apps for developers with Homebrew. Skips apps you already have.
-# Usage: install-apps.sh [--dry-run] all | ghostty vscode forel clop
+# Usage: install-apps.sh [--dry-run] all | ghostty vscode forel clop thock tendedero   (all = the first four)
 set -euo pipefail
 
 usage() { sed -n '2,3p' "${BASH_SOURCE[0]}"; }
@@ -13,7 +13,7 @@ for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
     all) APPS="ghostty vscode forel clop" ;;
-    ghostty|vscode|forel|clop) APPS="$APPS $a" ;;
+    ghostty|vscode|forel|clop|thock|tendedero) APPS="$APPS $a" ;;
     *) usage; exit 2 ;;
   esac
 done
@@ -32,5 +32,7 @@ for a in $APPS; do
     vscode) install visual-studio-code "Visual Studio Code" ;;
     forel) install forel Forel ;;
     clop) install clop Clop ;;
+    thock) install kamillobinski/thock/thock Thock ;;
+    tendedero) install tendedero Tendedero ;;
   esac
 done

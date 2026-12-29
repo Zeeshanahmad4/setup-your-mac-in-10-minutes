@@ -30,6 +30,10 @@ It keeps Apps, Safari, Calendar, Notes, App Store, System Settings and every app
 - Three-finger drag moves Mission Control, App Expose and full-screen swipes to four fingers.
 - Hot corners need Cmd held down, which prevents accidents.
 
+## Finder
+
+The `finder` category also shows folder sizes and restarts Finder. On a brand-new Mac it may skip the sizes until a Finder window has been opened in list view.
+
 ## Change by hand
 
 These are safer to change in the app itself:
@@ -38,6 +42,10 @@ These are safer to change in the app itself:
 |---|---|
 | Everything bigger | System Settings > Displays > Larger Text |
 | Only text bigger | System Settings > Accessibility > Display > Text size |
+| Firewall | System Settings > Network > Firewall |
+| Lock sooner | System Settings > Lock Screen > Require password |
+| Touch ID | System Settings > Touch ID & Password |
+| Battery charge limit | System Settings > Battery > Charging |
 | Night Shift | System Settings > Displays > Night Shift |
 | Less transparent design | System Settings > Appearance > Liquid Glass > Tinted |
 | Clipboard history | System Settings > Spotlight > Results from Clipboard |

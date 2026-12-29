@@ -1,6 +1,6 @@
 ---
 name: mac-apps-setup
-description: Install and set up useful Mac apps for developers (Ghostty, VS Code, Cursor, Forel, Clop, Eye Break), start them at login, and hide menu bar icons. Use when the user wants app recommendations for a new Mac, asks to install one of these apps, or wants a menu bar app to run in the background without its icon.
+description: Install and set up useful Mac apps for developers (Ghostty, VS Code, Cursor, Forel, Clop, Eye Break, Thock, Tendedero), start them at login, and hide menu bar icons. Use when the user wants app recommendations for a new Mac, asks to install one of these apps, wants to keep the Mac awake, or wants a menu bar app to run in the background without its icon.
 ---
 
 # Mac apps setup
@@ -23,6 +23,12 @@ Paths below are relative to this skill's folder.
 | Forel | Use the forel-file-rules skill. To hide its Dock icon, use Forel's settings |
 | Clop | Open it once. Its image folders start as Downloads and Desktop, so check whether it catches the Screenshots folder. It also converts some formats, such as HEIC to JPEG |
 | Eye Break | Starts with a 20-second break every 20 minutes. It has no Dock icon, so its menu bar icon is the way to its settings |
+| Tendedero | `Ctrl + Option + T` shows its line. It keeps what the user copies and saves new screenshots in its own folder, so tell them both |
+| Thock | Needs permission to detect key presses. Ask first |
+
+## Keep the Mac awake
+
+`bash scripts/keep-awake.sh install` adds a Keep Awake app and an `awake` command (`awake 2h`, `awake off`). `uninstall` removes both.
 
 ## Start at login
 

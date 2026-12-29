@@ -96,8 +96,33 @@ windows() {
   set_pref any com.apple.dock expose-group-apps bool true
 }
 
+FINDER=com.apple.finder
+finder_list_view() { # folder sizes, bigger text and icons in list view (these sit inside a nested setting)
+  local work bak root k n=0
+  if [ "$DRY" = 1 ]; then echo "  would show folder sizes, text size 14 and larger icons in list view, and restart Finder"; return; fi
+  work="$(mktemp)"; bak="${UNDO%.sh}-finder.plist"
+  defaults export "$FINDER" "$bak"; cp "$bak" "$work"
+  for root in StandardViewSettings FK_StandardViewSettings; do
+    for k in ListViewSettings ExtendedListViewSettingsV2; do
+      plutil -extract "$root.$k" xml1 -o /dev/null "$work" >/dev/null 2>&1 || continue
+      plutil -replace "$root.$k.calculateAllSizes" -bool true "$work"
+      plutil -replace "$root.$k.textSize" -integer 14 "$work"
+      plutil -replace "$root.$k.iconSize" -integer 32 "$work"
+      n=$((n + 1))
+    done
+  done
+  if [ "$n" = 0 ]; then
+    echo "  skipped folder sizes: open a Finder window in list view (Cmd + 2) once, then run this again"; rm -f "$work" "$bak"; return
+  fi
+  defaults import "$FINDER" "$work"; rm -f "$work"
+  echo "defaults import $(quote "$FINDER") $(quote "$bak"); killall Finder 2>/dev/null || true" >> "$UNDO"
+  [ "$FINDER" != com.apple.finder ] || killall Finder 2>/dev/null || true
+  echo "  set folder sizes, text size 14 and larger icons in list view"
+}
+
 finder() {
-  echo "Finder: path and status bars, list view, search this folder, folders first, open Downloads, show extensions"
+  echo "Finder: path and status bars, list view with folder sizes, search this folder, folders first, open Downloads, show extensions, larger sidebar, full Save window"
+  finder_list_view
   set_pref any com.apple.finder ShowPathbar bool true
   set_pref any com.apple.finder ShowStatusBar bool true
   set_pref any com.apple.finder FXPreferredViewStyle string Nlsv
@@ -106,6 +131,9 @@ finder() {
   set_pref any com.apple.finder NewWindowTarget string PfLo
   set_pref any com.apple.finder NewWindowTargetPath string "file://$HOME/Downloads/"
   set_pref any NSGlobalDomain AppleShowAllExtensions bool true
+  set_pref any NSGlobalDomain NSTableViewDefaultSizeMode int 3
+  set_pref any NSGlobalDomain NSNavPanelExpandedStateForSaveMode bool true
+  set_pref any NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 bool true
 }
 
 scrolling() {

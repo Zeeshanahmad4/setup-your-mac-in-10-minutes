@@ -26,6 +26,9 @@ You know how it goes. In week one, you turn on tap to click. In month two, you f
 - [Ghostty terminal setup](#ghostty-terminal-setup)
 - [Organize Downloads automatically](#organize-downloads-automatically)
 - [Best Mac apps for developers](#best-mac-apps-for-developers)
+- [Secure a new Mac](#secure-a-new-mac)
+- [Everyday Mac tips](#everyday-mac-tips)
+- [Free proxy for Mac and iPhone](#free-proxy-for-mac-and-iphone)
 - [Use it with Claude Code](#use-it-with-claude-code)
 - [Undo everything](#undo-everything)
 - [FAQ](#faq)
@@ -102,7 +105,7 @@ Or apply only the categories you name, such as `trackpad screenshots`.
 | `dock` | App Exposé gesture, and an Applications folder in the Dock | Find windows and apps faster |
 | `appearance` | Automatic light and dark mode | Light by day, dark at night |
 | `windows` | Minimize into the app icon, faster animation, no recent apps in the Dock, Mission Control grouped by app | Less clutter, and windows are easier to find |
-| `finder` | Path bar, status bar, list view, folders first, search the current folder, open Downloads, show file extensions | Better for working with code and projects |
+| `finder` | Path bar, status bar, list view with folder sizes, larger text, icons and sidebar, folders first, search the current folder, open Downloads, show file extensions, full Save window | Better for working with code and projects |
 | `scrolling` | Click the scroll bar to jump to that spot | Faster in long pages |
 
 > Three-finger drag moves Mission Control, App Exposé and full-screen app swipes to **four fingers**.
@@ -228,8 +231,10 @@ Open Forel, review the rules, and turn on watching. The free plan covers 2 folde
 | [Forel](https://forel-app.github.io) | Sorts files automatically | `brew install --cask forel` |
 | [Clop](https://lowtechguys.com/clop/) | Shrinks images and videos | `brew install --cask clop` |
 | [Eye Break](https://apps.apple.com/app/id6478033048) | Reminds you to rest your eyes | Mac App Store (free) |
+| [Tendedero](https://tendedero.app) | Hangs screenshots and copied items on a line at the top of the screen | `brew install --cask tendedero` |
+| [Thock](https://github.com/kamillobinski/thock) | Mechanical keyboard sounds | `brew install --cask kamillobinski/thock/thock` |
 
-Install the four Homebrew apps at once. Apps you already have are skipped.
+Install the first four Homebrew apps (Ghostty, VS Code, Forel, Clop) at once. Apps you already have are skipped. Tendedero and Thock are optional: add them by name, such as `install-apps.sh tendedero thock`.
 
 ```bash
 ./skills/mac-apps-setup/scripts/install-apps.sh --dry-run all
@@ -241,6 +246,24 @@ Install the four Homebrew apps at once. Apps you already have are skipped.
 - **Clop** watches Downloads and Desktop by default. If it misses your screenshots, add the `Screenshots` folder in its settings.
 - **Clop** also converts some formats, such as HEIC to JPEG. Turn that off if you need the original files.
 - **Eye Break** follows the 20-20-20 rule: every 20 minutes, look at something 20 feet (6 metres) away for 20 seconds.
+- **Tendedero** keeps what you copy, and moves new screenshots to its own folder while it runs. Be careful when you copy passwords.
+- **Thock** needs permission to detect your key presses, so install it only if you are comfortable with that.
+
+### Keep your Mac awake during long downloads and builds
+
+This adds a **Keep Awake** app and an `awake` command. It uses the `caffeinate` tool built into macOS, so nothing is downloaded.
+
+```bash
+./skills/mac-apps-setup/scripts/keep-awake.sh install
+```
+
+| Do this | Result |
+|---|---|
+| `Cmd + Space`, type **Keep Awake**, Enter | On for 4 hours, or off if it is already on |
+| `awake 2h` or `awake 90m` | On for that long |
+| `awake off` | Off |
+
+The screen can still turn off, and closing the lid still puts the Mac to sleep.
 
 ### Hide a menu bar icon
 
@@ -251,6 +274,57 @@ Some apps have no setting for this. This script hides the icon while the app kee
 ```
 
 Use `show` to bring it back. It works for Forel, but not for Eye Break, which turns its icon back on.
+
+## Secure a new Mac
+
+These take about five minutes. Most need your password, so the setup script leaves them to you.
+
+| Do this | Where in System Settings |
+|---|---|
+| Add a fingerprint | Touch ID & Password |
+| Ask for the password soon after the screen turns off | Lock Screen → Require password → After 1 minute or less |
+| Turn on the firewall | Network → Firewall |
+| Check that FileVault (disk encryption) is on | Privacy & Security → FileVault |
+| Install security updates automatically | General → Software Update → Automatic Updates |
+| Set AirDrop to Contacts Only | General → AirDrop & Handoff |
+| Review apps that can control your Mac | Privacy & Security |
+| Set up a backup drive | General → Time Machine |
+
+Bought it used or refurbished? Check the battery: **System Settings → Battery → Battery Health**.
+
+## Everyday Mac tips
+
+### Spotlight shortcuts
+
+Press `Cmd + Space` first, then:
+
+| Press | Opens |
+|---|---|
+| `Cmd + 2` | File search |
+| `Cmd + 3` | Actions, such as starting a timer |
+| `Cmd + 4` | Clipboard history |
+
+### Make the battery last longer
+
+- If your Mac is plugged in most of the day, set a **charge limit** of 80% or 90% in **System Settings → Battery → Charging**. Older Macs may not have it.
+- Use 100% on days you are away from a charger.
+
+### Clean up apps you don't need
+
+1. **See what is busy:** open **Activity Monitor** and sort by **CPU** or **Energy**.
+2. **Stop apps starting by themselves:** **System Settings → General → Login Items & Extensions**.
+3. **Look for forgotten remote-control apps.** If you no longer use one, uninstall it, because it can control your Mac.
+4. **Uninstall properly:** use the app's own uninstaller if it has one. Otherwise, drag the app to the Trash.
+5. **Save your projects first,** and check the Trash before you empty it.
+6. **Keep Xcode** if you write code, because other developer tools may depend on it.
+
+Quitting busy apps helps the battery. Deleting apps mostly frees up space.
+
+## Free proxy for Mac and iPhone
+
+Already have a small server for about $4 a month? Use it as your own private proxy, with no extra subscription: SSH on the Mac, and the free WireGuard app on the iPhone.
+
+**[Read the step-by-step guide](docs/free-proxy-mac-iphone.md)**
 
 ## Use it with Claude Code
 
@@ -276,6 +350,7 @@ Start a new Claude Code session and ask, for example, "set up my new Mac" or "ma
 
 - **Mac settings:** each run saves an undo script. Run `bash ~/Documents/mac-settings-undo-<date>.sh`, then log out and back in. If the Applications folder was added to your Dock, drag it out.
 - **Dock cleanup:** run the undo command it printed: `dock-cleanup.sh --undo ~/Documents/dock-backup-<date>.plist`.
+- **Keep Awake:** run `./skills/mac-apps-setup/scripts/keep-awake.sh uninstall`.
 - **Forel:** turn off or delete the rules in the app. A copy of its old database is in `~/Documents/forel-backup-<date>.db`.
 - **Terminal:** your old files are in `~/Documents/terminal-backup-<date>`. Copy them back, or delete `~/.config/ghostty/config` and remove the `terminal.zsh` line from `~/.zshrc`.
 
@@ -332,6 +407,14 @@ Run `./skills/mac-settings-setup/scripts/mac-settings.sh finder`, then log out a
 ### What apps should a developer install on a new Mac?
 
 Start with a terminal (Ghostty), an editor (VS Code or Cursor), a file sorter (Forel) and an image optimizer (Clop).
+
+### How do I keep my Mac awake without an app from the internet?
+
+Run `caffeinate -i` in the terminal, and press `Ctrl + C` to stop. The Keep Awake script above adds an app and a timer for it.
+
+### Can I use my own server as a proxy on Mac and iPhone?
+
+Yes. A Mac can use SSH, which is built in, and an iPhone can use the free WireGuard app. See the [proxy guide](docs/free-proxy-mac-iphone.md).
 
 ### How do I hide a menu bar icon on a Mac?
 
